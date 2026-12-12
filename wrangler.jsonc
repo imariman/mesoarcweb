@@ -1,12 +1,15 @@
-// Workers Builds config for the static MesoArc site.
+// Workers config for the static MesoArc site.
 {
   "name": "mesoarcweb",
+  "main": "_worker.js",
   "compatibility_date": "2026-12-12",
+  "workers_dev": true,
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
     "html_handling": "none"
   },
   "previews": {}
