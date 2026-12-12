@@ -1,0 +1,13 @@
+// Workers Builds config for the static MesoArc site.
+{
+  "name": "mesoarcweb",
+  "compatibility_date": "2026-12-12",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "html_handling": "none"
+  },
+  "previews": {}
+}

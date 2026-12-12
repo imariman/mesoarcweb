@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{margin:0;background:#f3efe6;color:#1e1f20;font:18px/1.65 system-ui,sans-serif}main,header,footer{max-width:900px;margin:auto;padding:32px 24px}header{display:flex;align-items:center;gap:16px}header img{width:64px;height:64px;border-radius:16px}nav{margin-left:auto;display:flex;gap:24px;flex-wrap:wrap}a{color:#242526;text-underline-offset:4px}h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-2px;max-width:16ch}h2{font-size:24px;line-height:1.2}section{padding:24px;background:#fcf9f2;border:1px solid #ddd7c8;border-radius:20px;margin:20px 0}.draft{padding:16px;border-left:4px solid #242526;background:#e5dfd0}footer{font-size:14px;color:#5e5b55}a:focus-visible{outline:3px solid #242526;outline-offset:4px}@media(max-width:520px){header{align-items:flex-start;flex-wrap:wrap}nav{margin-left:0;width:100%}main{padding-top:8px}}@media(prefers-color-scheme:dark){body{background:#151617;color:#f5efe2}section{background:#202123;border-color:#3a3b3d}a{color:#fbf5e6}.draft{background:#333435;border-color:#fbf5e6}footer{color:#b5afa4}}
+
+/* Landing page additions, same palette as the policy pages */
+.eyebrow{margin:40px 0 8px;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#5e5b55}
+.hero{max-width:24ch;letter-spacing:-1.5px;font-size:clamp(40px,7vw,72px)}
+.hero .accent,.accent{color:#b4552d}
+.lead{max-width:60ch;font-size:20px;margin:20px 0 0}
+.lead.small{font-size:18px;color:#4a4842}
+section h2{margin-top:0}
+section p{margin-bottom:0}
+.note{background:#efe8d8}
+.links p{line-height:2.1}
+@media(prefers-color-scheme:dark){.eyebrow,.lead.small{color:#b5afa4}.hero .accent,.accent{color:#e2884f}.note{background:#2a2b2d}}
