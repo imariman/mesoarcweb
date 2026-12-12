@@ -1,0 +1,271 @@
+---
+import { getCopy, localizedPath } from "../i18n";
+import type { LocaleCode } from "../i18n/types";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+
+interface Props {
+  locale: LocaleCode;
+  kind: "privacy" | "terms";
+}
+
+const { locale, kind } = Astro.props;
+const copy = getCopy(locale);
+const doc = copy.legal[kind];
+---
+
+<BaseLayout
+  locale={locale}
+  page={kind}
+  title={doc.metaTitle}
+  description={doc.metaDescription}
+>
+  <SiteHeader locale={locale} page={kind} />
+
+  <main id="main" class="legal-page">
+    <div class="container">
+      <div class="legal-hero">
+        <a class="back-link" href={localizedPath(locale, "index")}>
+          <svg
+            viewBox="0 0 16 16"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12.5 8h-9M7.5 4l-4 4 4 4"></path>
+          </svg>
+          <span>{copy.footer.backHome}</span>
+        </a>
+        <p class="eyebrow">{doc.eyebrow}</p>
+        <h1 class="legal-title">{doc.title}</h1>
+        <p class="legal-updated">{doc.updatedLabel}</p>
+      </div>
+
+      <div class="legal-grid">
+        <aside class="legal-toc" aria-label={doc.tocLabel}>
+          <p class="toc-heading">{doc.tocLabel}</p>
+          <ol class="toc-list">
+            {
+              doc.sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>{section.heading}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </aside>
+
+        <article class="legal-article">
+          <div class="legal-lead" set:html={doc.leadHtml} />
+
+          {
+            doc.sections.map((section) => (
+              <section id={section.id} class="legal-section">
+                <h2>{section.heading}</h2>
+                {section.blocks.map((block) =>
+                  block.type === "p" ? (
+                    <p set:html={block.html} />
+                  ) : (
+                    <ul>
+                      {block.items?.map((item) => (
+                        <li set:html={item} />
+                      ))}
+                    </ul>
+                  ),
+                )}
+              </section>
+            ))
+          }
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter locale={locale} page={kind} />
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding-block: clamp(40px, 6vw, 72px) clamp(72px, 8vw, 112px);
+  }
+
+  .legal-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-bottom: 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: color var(--t-fast) var(--ease-out);
+  }
+
+  .back-link:hover {
+    color: var(--ink);
+  }
+
+  .legal-title {
+    margin-top: 10px;
+    color: var(--ink);
+    font-size: clamp(2.125rem, 4.5vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+  }
+
+  .legal-updated {
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  .legal-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .legal-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .toc-heading {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+    margin-bottom: 12px;
+  }
+
+  .toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .toc-list a {
+    display: block;
+    padding: 5px 0;
+    font-size: 0.84375rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    transition: color var(--t-fast) var(--ease-out);
+  }
+
+  .toc-list a:hover {
+    color: var(--ink);
+  }
+
+  .legal-article {
+    max-width: 68ch;
+  }
+
+  .legal-lead {
+    padding: 24px 26px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--sand-border);
+    color: var(--ink-body);
+    font-size: 1.03125rem;
+    line-height: 1.7;
+  }
+
+  .legal-section {
+    margin-top: 38px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .legal-section:first-of-type {
+    margin-top: 32px;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .legal-section h2 {
+    color: var(--ink);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .legal-section :global(p) {
+    margin-top: 14px;
+    color: var(--ink-body);
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .legal-section :global(ul) {
+    margin: 14px 0 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .legal-section :global(li) {
+    color: var(--ink-body);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .legal-section :global(a),
+  .legal-lead :global(a) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--sand);
+  }
+
+  .legal-section :global(a:hover),
+  .legal-lead :global(a:hover) {
+    color: var(--sand);
+  }
+
+  .legal-section :global(code) {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.875em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  @media (max-width: 920px) {
+    .legal-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .legal-toc {
+      position: static;
+    }
+  }
+</style>

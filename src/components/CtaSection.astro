@@ -1,0 +1,118 @@
+---
+import { getCopy } from "../i18n";
+import type { LocaleCode } from "../i18n/types";
+import StoreBadges from "./StoreBadges.astro";
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+---
+
+<section class="section-band cta-band" id="download">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="cta-content">
+        <img
+          src="/app-icon.png"
+          alt=""
+          width="64"
+          height="64"
+          class="cta-icon"
+          loading="lazy"
+        />
+        <p class="eyebrow">{copy.cta.eyebrow}</p>
+        <h2 class="cta-title">{copy.cta.title}</h2>
+        <p class="cta-sub">{copy.cta.subtitle}</p>
+        <div class="cta-badges">
+          <StoreBadges locale={locale} centered={true} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    padding-top: 0;
+  }
+
+  .cta-card {
+    position: relative;
+    padding: clamp(48px, 7vw, 88px) clamp(24px, 5vw, 48px);
+    border-radius: var(--radius-xl);
+    background: #141517;
+    border: 1px solid rgba(251, 245, 230, 0.14);
+    text-align: center;
+    overflow: hidden;
+    color: #fbf5e6;
+  }
+
+  .cta-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      rgba(251, 245, 230, 0.12),
+      transparent 72%
+    );
+    pointer-events: none;
+  }
+
+  .cta-content {
+    position: relative;
+    max-width: 620px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    border: 1px solid rgba(251, 245, 230, 0.18);
+    margin-bottom: 24px;
+  }
+
+  .cta-card .eyebrow {
+    color: #c9ab81;
+  }
+
+  .cta-title {
+    margin-top: 14px;
+    color: #fbf5e6;
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .cta-sub {
+    margin-top: 16px;
+    color: #b5afa4;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .cta-badges {
+    margin-top: 32px;
+  }
+
+  /* Keep store badges legible inside the always-dark Cast-Iron CTA banner even in light theme */
+  .cta-card :global(.store-badge.is-pending) {
+    background: #1e1f22;
+    color: #fbf5e6;
+    border-color: rgba(251, 245, 230, 0.16);
+  }
+
+  .cta-card :global(.badge-pill) {
+    background: rgba(201, 171, 129, 0.14);
+    border-color: rgba(201, 171, 129, 0.34);
+    color: #c9ab81;
+  }
+</style>

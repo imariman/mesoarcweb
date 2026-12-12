@@ -1,0 +1,330 @@
+---
+import { getCopy, screenPath } from "../i18n";
+import type { LocaleCode } from "../i18n/types";
+import PhoneFrame from "./PhoneFrame.astro";
+import StoreBadges from "./StoreBadges.astro";
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const heroScreen = screenPath(locale, "overview.webp");
+const weeks = [1, 2, 3, 4, 5, 6, 7, 8];
+---
+
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <div class="hero-pill">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span>{copy.hero.badge}</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span>{copy.hero.titleLine1}</span>
+        <span class="hero-title-accent">{copy.hero.titleLine2}</span>
+      </h1>
+
+      <p class="hero-subtitle">{copy.hero.subtitle}</p>
+
+      <div class="hero-actions" id="download-top">
+        <StoreBadges locale={locale} />
+      </div>
+
+      <ul class="hero-facts">
+        {
+          copy.hero.facts.map((fact) => (
+            <li>
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+              </svg>
+              <span>{fact}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-stage-halo" aria-hidden="true"></div>
+      <PhoneFrame
+        src={heroScreen}
+        alt={copy.hero.heroScreenAlt}
+        eager={true}
+        class="hero-phone"
+      />
+
+      <aside class="block-callout" aria-hidden="true">
+        <div class="callout-top">
+          <span class="callout-label">{copy.hero.calloutLabel}</span>
+          <strong class="callout-value tabular">{copy.hero.calloutValue}</strong>
+        </div>
+        <div class="week-strip">
+          {
+            weeks.map((w) => (
+              <span
+                class:list={[
+                  "week-cell tabular",
+                  { "is-done": w < 4, "is-current": w === 4 },
+                ]}
+              >
+                {w < 4 ? (
+                  <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.5 6.2 4.8 8.5 9.5 3.5" />
+                  </svg>
+                ) : (
+                  w
+                )}
+              </span>
+            ))
+          }
+        </div>
+        <p class="callout-meta tabular">{copy.hero.calloutMeta}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(56px, 7vw, 96px) clamp(64px, 8vw, 108px);
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    background: var(--glow-hero);
+    pointer-events: none;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 10%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 10%, transparent 78%);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .hero-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(40px, 6vw, 72px);
+    align-items: center;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sand);
+    flex-shrink: 0;
+  }
+
+  .hero-title {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    font-size: clamp(2.75rem, 5.8vw, 4.65rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.038em;
+  }
+
+  .hero-title-accent {
+    color: var(--sand);
+  }
+
+  .hero-subtitle {
+    margin-top: 24px;
+    max-width: 52ch;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .hero-actions {
+    margin-top: 32px;
+  }
+
+  .hero-facts {
+    margin-top: 28px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .hero-facts svg {
+    color: var(--sand);
+    flex-shrink: 0;
+  }
+
+  .hero-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 24px;
+  }
+
+  .hero-stage-halo {
+    position: absolute;
+    width: min(360px, 85vw);
+    height: min(360px, 85vw);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(251, 245, 230, 0.1) 0%,
+      rgba(201, 171, 129, 0.05) 45%,
+      transparent 72%
+    );
+    filter: blur(12px);
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .hero-stage-halo {
+    background: radial-gradient(
+      circle,
+      rgba(24, 25, 26, 0.07) 0%,
+      transparent 72%
+    );
+  }
+
+  .block-callout {
+    position: absolute;
+    left: -36px;
+    bottom: -6px;
+    z-index: 3;
+    width: 244px;
+    padding: 16px;
+    border-radius: 20px;
+    background: rgba(24, 25, 27, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(251, 245, 230, 0.16);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    color: #fbf5e6;
+  }
+
+  .callout-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .callout-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #b5afa4;
+  }
+
+  .callout-value {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #fbf5e6;
+  }
+
+  .week-strip {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+  }
+
+  .week-cell {
+    height: 24px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    background: #2b2c2f;
+    color: #9b958b;
+  }
+
+  .week-cell.is-done {
+    background: #333436;
+    border: 1px solid rgba(251, 245, 230, 0.2);
+    color: #fbf5e6;
+  }
+
+  .week-cell.is-current {
+    background: #fbf5e6;
+    color: #151617;
+  }
+
+  .callout-meta {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #b5afa4;
+  }
+
+  @media (max-width: 980px) {
+    .hero-layout {
+      grid-template-columns: minmax(0, 1fr);
+      text-align: left;
+    }
+
+    .hero-stage {
+      margin-top: 8px;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 0;
+    }
+
+    .block-callout {
+      position: static;
+      width: min(100%, 312px);
+      transform: none;
+    }
+  }
+</style>

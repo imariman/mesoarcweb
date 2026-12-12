@@ -1,0 +1,13 @@
+---
+import LegalPage from "../../components/LegalPage.astro";
+import { getNonDefaultLocales } from "../../i18n";
+import type { LocaleCode } from "../../i18n/types";
+
+export function getStaticPaths() {
+  return getNonDefaultLocales().map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+---
+
+<LegalPage locale={lang} kind="terms" />

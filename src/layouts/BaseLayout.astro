@@ -1,0 +1,144 @@
+---
+import "../styles/global.css";
+import { SITE_URL, APP_NAME } from "../consts";
+import {
+  absoluteUrl,
+  getAlternateLinks,
+  getCopy,
+  getLocaleMeta,
+} from "../i18n";
+import type { LocaleCode, PageSlug } from "../i18n/types";
+
+interface Props {
+  locale: LocaleCode;
+  page: PageSlug;
+  title: string;
+  description: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+const copy = getCopy(locale);
+const localeMeta = getLocaleMeta(locale);
+const canonical = absoluteUrl(locale, page);
+const alternates = getAlternateLinks(page);
+const ogImage = `${SITE_URL}/og.jpg`;
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0F1011" id="meta-theme-color" />
+    <link rel="canonical" href={canonical} />
+    {
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+      ))
+    }
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:site_name" content={APP_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={localeMeta.ogLocale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link
+      rel="preload"
+      href="/fonts/figtree-latin-normal-400-800.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script is:inline>
+      (function () {
+        var t = null;
+        try {
+          t = new URLSearchParams(location.search).get("theme");
+        } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          try {
+            t = localStorage.getItem("mesoarc-theme");
+          } catch (e) {}
+        }
+        if (t !== "dark" && t !== "light") {
+          t = "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        var meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", t === "light" ? "#F3EFE6" : "#0F1011");
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{copy.a11y.skipToContent}</a>
+    <slot />
+
+    <script is:inline>
+      (function () {
+        var toggle = document.getElementById("theme-toggle");
+        if (toggle) {
+          var syncThemeAria = function (theme) {
+            var toLight = toggle.getAttribute("data-label-light") || "Switch to light mode";
+            var toDark = toggle.getAttribute("data-label-dark") || "Switch to dark mode";
+            toggle.setAttribute("aria-label", theme === "dark" ? toLight : toDark);
+            toggle.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+          };
+          syncThemeAria(document.documentElement.getAttribute("data-theme") || "dark");
+          toggle.addEventListener("click", function () {
+            var current = document.documentElement.getAttribute("data-theme") || "dark";
+            var next = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            var meta = document.getElementById("meta-theme-color");
+            if (meta) meta.setAttribute("content", next === "light" ? "#F3EFE6" : "#0F1011");
+            try {
+              localStorage.setItem("mesoarc-theme", next);
+            } catch (e) {}
+            syncThemeAria(next);
+          });
+        }
+
+        // Mobile menu toggle
+        var menuBtn = document.getElementById("mobile-menu-toggle");
+        var drawer = document.getElementById("mobile-nav-drawer");
+        if (menuBtn && drawer) {
+          var setOpen = function (open) {
+            menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            var labelOpen = menuBtn.getAttribute("data-label-open") || "Open menu";
+            var labelClose = menuBtn.getAttribute("data-label-close") || "Close menu";
+            menuBtn.setAttribute("aria-label", open ? labelClose : labelOpen);
+            drawer.hidden = !open;
+            document.documentElement.classList.toggle("nav-open", open);
+          };
+          menuBtn.addEventListener("click", function () {
+            setOpen(menuBtn.getAttribute("aria-expanded") !== "true");
+          });
+          drawer.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              setOpen(false);
+            });
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !drawer.hidden) {
+              setOpen(false);
+              menuBtn.focus();
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

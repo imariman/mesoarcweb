@@ -1,0 +1,147 @@
+---
+import { getCopy } from "../i18n";
+import type { LocaleCode } from "../i18n/types";
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+---
+
+<section class="metrics-strip" aria-label={copy.philosophy.eyebrow}>
+  <div class="container">
+    <dl class="metrics-grid">
+      {
+        copy.metrics.map((m) => (
+          <div class="metric-item">
+            <dt class="metric-value tabular">{m.value}</dt>
+            <dd class="metric-label">{m.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="philosophy-band">
+  <div class="container philosophy-inner">
+    <p class="eyebrow">{copy.philosophy.eyebrow}</p>
+    <h2 class="philosophy-statement">{copy.philosophy.statement}</h2>
+    <p class="philosophy-sub">{copy.philosophy.sub}</p>
+  </div>
+</section>
+
+<style>
+  .metrics-strip {
+    border-block: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .metrics-grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .metric-item {
+    padding: 32px 24px;
+    border-right: 1px solid var(--border);
+  }
+
+  .metric-item:first-child {
+    padding-left: 0;
+  }
+
+  .metric-item:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .metric-value {
+    color: var(--ink);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .metric-label {
+    margin: 10px 0 0;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .philosophy-band {
+    padding-block: clamp(72px, 9vw, 112px);
+  }
+
+  .philosophy-inner {
+    max-width: 860px;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .philosophy-statement {
+    margin-top: 18px;
+    color: var(--ink);
+    font-size: clamp(1.85rem, 4vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .philosophy-sub {
+    margin: 22px auto 0;
+    max-width: 60ch;
+    color: var(--ink-muted);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metric-item {
+      padding: 24px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-item:nth-child(odd) {
+      padding-left: 0;
+    }
+
+    .metric-item:nth-child(even) {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .metric-item:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .metric-item {
+      padding: 22px 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-item:nth-last-child(-n + 2) {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-item:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>
