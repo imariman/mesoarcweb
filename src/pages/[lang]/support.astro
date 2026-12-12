@@ -1,0 +1,13 @@
+---
+import SupportPage from "../../components/SupportPage.astro";
+import { getNonDefaultLocales } from "../../i18n";
+import type { LocaleCode } from "../../i18n/types";
+
+export function getStaticPaths() {
+  return getNonDefaultLocales().map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+---
+
+<SupportPage locale={lang} />

@@ -1,14 +1,17 @@
-// Workers config for the static MesoArc site.
+// Workers config for the Astro MesoArc site (mesoarc.metehanariman.com).
 {
   "name": "mesoarcweb",
   "main": "_worker.js",
   "compatibility_date": "2026-12-12",
+  "build": {
+    "command": "npm run build"
+  },
   "workers_dev": true,
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": ".",
+    "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "none"
   },

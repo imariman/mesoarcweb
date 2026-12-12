@@ -1,0 +1,342 @@
+/* ==========================================================================
+   MesoArc Web — Cast-Iron & Warm Chalk Design System (Dark-First)
+   Derived from design-system/mesolog/MASTER.md + UI/UX Pro Max
+   Self-hosted Figtree variable font (zero external requests, K11 compliant)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin-ext-normal-400-800.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin-normal-400-800.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- Semantic Tokens (Dark-First Cast-Iron Default) --- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f1011;
+  --bg-elevated: #151617;
+  --surface: #1b1c1e;
+  --surface-2: #242528;
+  --surface-hover: #2b2d31;
+
+  --ink: #fbf5e6;
+  --ink-body: #e7e1d3;
+  --ink-muted: #aba499;
+  --ink-subtle: #928c81;
+
+  --accent: #fbf5e6;
+  --accent-hover: #efe7d3;
+  --accent-ink: #141516;
+
+  /* Warm sand/bronze derived directly from the app's Muscle Map fill */
+  --sand: #c9ab81;
+  --sand-soft: rgba(201, 171, 129, 0.14);
+  --sand-border: rgba(201, 171, 129, 0.32);
+
+  --border: rgba(251, 245, 230, 0.09);
+  --border-strong: rgba(251, 245, 230, 0.18);
+  --header-bg: rgba(15, 16, 17, 0.82);
+
+  --glow-hero: radial-gradient(
+    ellipse 68% 48% at 50% -4%,
+    rgba(251, 245, 230, 0.11) 0%,
+    rgba(201, 171, 129, 0.04) 42%,
+    transparent 74%
+  );
+  --glow-card: radial-gradient(
+    circle at 50% 0%,
+    rgba(251, 245, 230, 0.08),
+    transparent 65%
+  );
+  --phone-bezel: #222326;
+  --phone-ring: rgba(251, 245, 230, 0.16);
+  --phone-shadow: 0 32px 80px rgba(0, 0, 0, 0.65),
+    0 2px 12px rgba(0, 0, 0, 0.4);
+  --badge-bg: #1e1f22;
+  --badge-border: rgba(251, 245, 230, 0.16);
+  --focus-ring: #fbf5e6;
+}
+
+/* --- Warm Chalk Paper Light Mode Override --- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f3efe6;
+  --bg-elevated: #ebe5d8;
+  --surface: #fcf9f2;
+  --surface-2: #eee9dc;
+  --surface-hover: #e5dfd0;
+
+  --ink: #18191a;
+  --ink-body: #272829;
+  --ink-muted: #5a5751;
+  --ink-subtle: #66625b;
+
+  --accent: #1e1f20;
+  --accent-hover: #333435;
+  --accent-ink: #fbf5e6;
+
+  --sand: #8e6c3f;
+  --sand-soft: rgba(142, 108, 63, 0.1);
+  --sand-border: rgba(142, 108, 63, 0.3);
+
+  --border: #ddd7c8;
+  --border-strong: #c5beb0;
+  --header-bg: rgba(243, 239, 230, 0.86);
+
+  --glow-hero: radial-gradient(
+    ellipse 68% 48% at 50% -4%,
+    rgba(30, 31, 32, 0.05) 0%,
+    transparent 72%
+  );
+  --glow-card: radial-gradient(
+    circle at 50% 0%,
+    rgba(30, 31, 32, 0.03),
+    transparent 65%
+  );
+  --phone-bezel: #1e1f20;
+  --phone-ring: rgba(24, 25, 26, 0.14);
+  --phone-shadow: 0 28px 64px rgba(24, 25, 26, 0.18),
+    0 2px 10px rgba(24, 25, 26, 0.08);
+  --badge-bg: #1e1f20;
+  --badge-border: rgba(24, 25, 26, 0.2);
+  --focus-ring: #1e1f20;
+}
+
+/* --- Spacing & Radius Scale (4/8px rhythm) --- */
+:root {
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --header-h: 72px;
+  --container-max: 1180px;
+  --container-pad: clamp(20px, 4vw, 40px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms;
+  --t-med: 260ms;
+}
+
+/* --- Base Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  transition: background-color var(--t-med) var(--ease-out),
+    color var(--t-med) var(--ease-out);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+/* --- Focus Accessibility (CRITICAL: 3px high-contrast ring) --- */
+:focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border-radius: var(--radius-sm);
+  transition: top var(--t-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* --- Layout Utilities --- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--container-pad) * 2);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+.section-header {
+  max-width: 680px;
+}
+
+.section-header.centered {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-title {
+  margin-top: 14px;
+  color: var(--ink);
+  font-size: clamp(1.875rem, 3.6vw, 2.875rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+}
+
+.section-sub {
+  margin-top: 16px;
+  color: var(--ink-muted);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.section-band {
+  padding-block: clamp(72px, 9vw, 120px);
+  position: relative;
+}
+
+.section-band--tinted {
+  background-color: var(--bg-elevated);
+  border-block: 1px solid var(--border);
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  touch-action: manipulation;
+  transition: background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--ink-subtle);
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

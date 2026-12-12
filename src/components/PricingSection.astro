@@ -1,0 +1,184 @@
+---
+import { getCopy } from "../i18n";
+import type { LocaleCode } from "../i18n/types";
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+---
+
+<section class="section-band section-band--tinted" id="pricing">
+  <div class="container">
+    <div class="section-header centered">
+      <p class="eyebrow">{copy.pricing.eyebrow}</p>
+      <h2 class="section-title">{copy.pricing.title}</h2>
+      <p class="section-sub">{copy.pricing.subtitle}</p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="plan-card plan-card--featured">
+        <span class="plan-tag">{copy.pricing.free.tag}</span>
+        <div class="plan-head">
+          <h3 class="plan-title">{copy.pricing.free.title}</h3>
+          <p class="plan-price tabular">{copy.pricing.free.price}</p>
+        </div>
+        <p class="plan-caption">{copy.pricing.free.caption}</p>
+
+        <ul class="plan-list">
+          {
+            copy.pricing.free.points.map((point) => (
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+                </svg>
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="plan-card">
+        <span class="plan-tag plan-tag--muted">{copy.pricing.pro.tag}</span>
+        <div class="plan-head">
+          <h3 class="plan-title">{copy.pricing.pro.title}</h3>
+          <p class="plan-price plan-price--muted">{copy.pricing.pro.price}</p>
+        </div>
+        <p class="plan-caption">{copy.pricing.pro.caption}</p>
+
+        <ul class="plan-list">
+          {
+            copy.pricing.pro.points.map((point) => (
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="8" cy="8" r="2.5" />
+                </svg>
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="plan-note">{copy.pricing.pro.note}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing-grid {
+    margin: 48px auto 0;
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .plan-card {
+    padding: 32px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plan-card--featured {
+    border-color: var(--sand-border);
+    box-shadow: inset 0 1px 0 rgba(251, 245, 230, 0.08);
+  }
+
+  .plan-tag {
+    align-self: flex-start;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--sand-soft);
+    border: 1px solid var(--sand-border);
+    color: var(--sand);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .plan-tag--muted {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--ink-muted);
+  }
+
+  .plan-head {
+    margin-top: 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .plan-title {
+    color: var(--ink);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .plan-price {
+    color: var(--ink);
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .plan-price--muted {
+    font-size: 1.25rem;
+    color: var(--ink-muted);
+  }
+
+  .plan-caption {
+    margin-top: 8px;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+  }
+
+  .plan-list {
+    margin: 24px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .plan-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--ink-body);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .plan-list svg {
+    margin-top: 3px;
+    color: var(--sand);
+    flex-shrink: 0;
+  }
+
+  .plan-note {
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 0.8125rem;
+    color: var(--ink-subtle);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 780px) {
+    .pricing-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

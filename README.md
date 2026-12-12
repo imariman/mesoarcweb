@@ -1,32 +1,40 @@
-# MesoArc website
+# MesoArc Web
 
-Static marketing and legal site for MesoArc, served at
-https://mesoarc.metehanariman.com by the Cloudflare Worker `mesoarcweb`
-(static assets, no runtime code).
+Static marketing and legal website for **MesoArc** (`https://mesoarc.metehanariman.com`), built with **Astro** using the app's Dark-First Cast-Iron & Warm Chalk design system (`Figtree` self-hosted, zero tracking, zero external font requests).
 
-## Pages
+## Commands
 
-| Path | Purpose |
-| --- | --- |
-| `/` | Landing page |
-| `/support.html` | Support answers, linked from inside the app |
-| `/privacy.html` | Privacy policy, linked from inside the app |
-| `/terms.html` | Terms of use, linked from inside the app |
+```bash
+npm install
+npm run dev      # Local dev server
+npm run build    # Static build -> dist/
+npm run preview  # Preview dist/ locally
+```
 
-`privacy.html` and `support.html` are copied verbatim from
-`imariman/mesolog` → `release/site/`, which is the source the app points at.
-When that source changes, copy it here again and redeploy.
+## Output URLs
 
-## Deploy
+`astro.config.mjs` uses `build.format = "file"` so every in-app `LegalLinks` URL and App Store / Google Play URL resolves directly:
 
-`wrangler.jsonc` holds the Worker name and asset settings. `html_handling`
-is `none`, so `/privacy.html` and the other `.html` URLs in the app return
-200 instead of redirecting to an extensionless path.
+| Page | English (default) | Turkish |
+|---|---|---|
+| Landing | `/` (`dist/index.html`) | `/tr/` (`dist/tr/index.html`) |
+| Privacy Policy | `/privacy.html` | `/tr/privacy.html` |
+| Terms of Use | `/terms.html` | `/tr/terms.html` |
+| Support | `/support.html` | `/tr/support.html` |
 
-Push to `main` and deploy the Worker with Wrangler, or upload the same
-files through the Workers API.
+## Adding a new language
 
-## Notes
+1. Add the locale code to `LocaleCode` in `src/i18n/types.ts`.
+2. Create `src/i18n/locales/<code>.ts` exporting a `SiteCopy` object (TypeScript checks every field).
+3. Register the locale in `SUPPORTED_LOCALES` and `DICTIONARIES` in `src/i18n/index.ts`.
+4. Optionally add localized screenshots under `public/screens/<code>/` (otherwise English screens are used automatically as fallback).
 
-- Store links are intentionally absent until the app is listed.
-- `og.jpg` is a 600×315 social preview card.
+## Going live on the App Store & Google Play
+
+Set `APP_STORE_URL` and `PLAY_STORE_URL` in `src/consts.ts` and rebuild. All "Coming soon" badges across every language automatically switch to live store links.
+
+## Legal & privacy parity
+
+- Operator: Metehan Arıman (individual developer), `hello@metehanariman.com`
+- Policy date: December 12, 2026 (`src/consts.ts`)
+- Covers local-first storage, optional XChaCha20-Poly1305 cloud sync (iCloud / Google Drive `drive.appdata`), optional read-only Apple Health / Health Connect prefill, Apple Watch & Wear OS companion apps, EXIF-stripped local camera photos, AES-256-GCM backups, 16+ age threshold, GDPR & KVKK rights, and self-hosted fonts.

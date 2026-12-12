@@ -1,0 +1,44 @@
+---
+import { getCopy } from "../i18n";
+import type { LocaleCode } from "../i18n/types";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import HeroSection from "./HeroSection.astro";
+import MetricsStrip from "./MetricsStrip.astro";
+import ShowcaseSection from "./ShowcaseSection.astro";
+import WeeklyLoopSection from "./WeeklyLoopSection.astro";
+import BentoSection from "./BentoSection.astro";
+import PrivacySection from "./PrivacySection.astro";
+import PricingSection from "./PricingSection.astro";
+import FaqSection from "./FaqSection.astro";
+import CtaSection from "./CtaSection.astro";
+import SiteFooter from "./SiteFooter.astro";
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  page="index"
+  title={copy.meta.title}
+  description={copy.meta.description}
+>
+  <SiteHeader locale={locale} page="index" />
+  <main id="main">
+    <HeroSection locale={locale} />
+    <MetricsStrip locale={locale} />
+    <ShowcaseSection locale={locale} />
+    <WeeklyLoopSection locale={locale} />
+    <BentoSection locale={locale} />
+    <PrivacySection locale={locale} />
+    <PricingSection locale={locale} />
+    <FaqSection locale={locale} />
+    <CtaSection locale={locale} />
+  </main>
+  <SiteFooter locale={locale} page="index" />
+</BaseLayout>

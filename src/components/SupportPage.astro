@@ -1,0 +1,315 @@
+---
+import { SUPPORT_EMAIL } from "../consts";
+import { getCopy, localizedPath } from "../i18n";
+import type { LocaleCode } from "../i18n/types";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const sup = copy.legal.support;
+const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(sup.emailSubject)}`;
+---
+
+<BaseLayout
+  locale={locale}
+  page="support"
+  title={sup.metaTitle}
+  description={sup.metaDescription}
+>
+  <SiteHeader locale={locale} page="support" />
+
+  <main id="main" class="support-page">
+    <div class="container">
+      <div class="support-hero">
+        <a class="back-link" href={localizedPath(locale, "index")}>
+          <svg
+            viewBox="0 0 16 16"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12.5 8h-9M7.5 4l-4 4 4 4"></path>
+          </svg>
+          <span>{copy.footer.backHome}</span>
+        </a>
+        <p class="eyebrow">{sup.eyebrow}</p>
+        <h1 class="support-title">{sup.title}</h1>
+        <p class="support-note">{sup.responseNote}</p>
+      </div>
+
+      <div class="support-grid">
+        <aside class="support-contact-card">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </div>
+          <h2>{sup.contactTitle}</h2>
+          <p class="contact-intro" set:html={sup.introHtml} />
+
+          <a class="btn btn-primary contact-cta" href={mailto}>
+            {sup.emailButton}
+          </a>
+
+          <p class="contact-email">
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          </p>
+
+          <p class="contact-notice">{sup.emailNotice}</p>
+
+          <div class="contact-legal-links">
+            <a href={localizedPath(locale, "privacy")}>{copy.footer.privacy}</a>
+            <span aria-hidden="true">·</span>
+            <a href={localizedPath(locale, "terms")}>{copy.footer.terms}</a>
+          </div>
+        </aside>
+
+        <section class="support-faqs" aria-labelledby="support-faq-heading">
+          <h2 id="support-faq-heading" class="faqs-heading">{sup.faqTitle}</h2>
+
+          <div class="faqs-list">
+            {
+              sup.faqs.map((item, idx) => (
+                <details class="support-faq-item" open={idx === 0}>
+                  <summary class="support-faq-summary">
+                    <span>{item.question}</span>
+                    <svg
+                      class="faq-chevron"
+                      viewBox="0 0 20 20"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m5 7.5 5 5 5-5" />
+                    </svg>
+                  </summary>
+                  <div class="support-faq-body">
+                    <p set:html={item.answerHtml} />
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter locale={locale} page="support" />
+</BaseLayout>
+
+<style>
+  .support-page {
+    padding-block: clamp(40px, 6vw, 72px) clamp(72px, 8vw, 112px);
+  }
+
+  .support-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-bottom: 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: color var(--t-fast) var(--ease-out);
+  }
+
+  .back-link:hover {
+    color: var(--ink);
+  }
+
+  .support-title {
+    margin-top: 10px;
+    color: var(--ink);
+    font-size: clamp(2.125rem, 4.5vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+  }
+
+  .support-note {
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  .support-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(32px, 5vw, 56px);
+    align-items: start;
+  }
+
+  .support-contact-card {
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
+    padding: 30px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--sand-soft);
+    border: 1px solid var(--sand-border);
+    color: var(--sand);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .support-contact-card h2 {
+    margin-top: 18px;
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-intro {
+    margin-top: 10px;
+    color: var(--ink-muted);
+    font-size: 0.96875rem;
+    line-height: 1.65;
+  }
+
+  .contact-cta {
+    margin-top: 22px;
+    width: 100%;
+  }
+
+  .contact-email {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.9375rem;
+  }
+
+  .contact-email a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--sand);
+  }
+
+  .contact-notice {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.84375rem;
+    line-height: 1.6;
+    color: var(--ink-subtle);
+  }
+
+  .contact-legal-links {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .contact-legal-links a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .faqs-heading {
+    color: var(--ink);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+
+  .faqs-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .support-faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .support-faq-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 58px;
+    padding-block: 16px;
+    cursor: pointer;
+    color: var(--ink);
+    font-size: 1.03125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: color var(--t-fast) var(--ease-out);
+  }
+
+  .support-faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .support-faq-summary:hover {
+    color: var(--sand);
+  }
+
+  .faq-chevron {
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    transition: transform var(--t-med) var(--ease-out);
+  }
+
+  .support-faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+    color: var(--sand);
+  }
+
+  .support-faq-body {
+    padding-bottom: 20px;
+    color: var(--ink-muted);
+    font-size: 0.96875rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .support-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .support-contact-card {
+      position: static;
+    }
+  }
+</style>

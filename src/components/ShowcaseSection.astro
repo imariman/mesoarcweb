@@ -1,0 +1,359 @@
+---
+import { getCopy, screenPath } from "../i18n";
+import type { LocaleCode } from "../i18n/types";
+import PhoneFrame from "./PhoneFrame.astro";
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const slides = copy.showcase.slides;
+---
+
+<section class="section-band section-band--tinted" id="showcase">
+  <div class="container">
+    <div class="section-header centered">
+      <p class="eyebrow">{copy.showcase.eyebrow}</p>
+      <h2 class="section-title">{copy.showcase.title}</h2>
+      <p class="section-sub">{copy.showcase.subtitle}</p>
+    </div>
+
+    <div class="showcase-tabs" role="tablist" aria-label={copy.showcase.title}>
+      {
+        slides.map((slide, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${slide.id}`}
+            aria-controls={`panel-${slide.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            tabindex={idx === 0 ? "0" : "-1"}
+            class:list={["showcase-tab", { "is-active": idx === 0 }]}
+            data-showcase-tab={slide.id}
+          >
+            <span class="tab-num tabular">{String(idx + 1).padStart(2, "0")}</span>
+            <span>{slide.tabLabel}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="showcase-panels">
+      {
+        slides.map((slide, idx) => {
+          const primarySrc = screenPath(locale, slide.screenFile);
+          const secondarySrc = slide.secondaryScreenFile
+            ? screenPath(locale, slide.secondaryScreenFile)
+            : null;
+          return (
+            <div
+              role="tabpanel"
+              id={`panel-${slide.id}`}
+              aria-labelledby={`tab-${slide.id}`}
+              class:list={["showcase-panel", { "is-active": idx === 0 }]}
+              hidden={idx !== 0}
+              data-showcase-panel={slide.id}
+            >
+              <div class="panel-copy">
+                <p class="eyebrow">{slide.eyebrow}</p>
+                <h3 class="panel-title">{slide.title}</h3>
+                <p class="panel-body">{slide.body}</p>
+
+                <ul class="panel-bullets">
+                  {slide.bullets.map((b) => (
+                    <li>
+                      <span class="bullet-dot" aria-hidden="true" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {secondarySrc && (
+                  <div class="subscreen-toggle" role="group" aria-label={slide.tabLabel}>
+                    <button
+                      type="button"
+                      class="subscreen-btn is-active"
+                      data-subscreen-target={`screen-${slide.id}-primary`}
+                      aria-pressed="true"
+                    >
+                      {slide.primaryToggleLabel}
+                    </button>
+                    <button
+                      type="button"
+                      class="subscreen-btn"
+                      data-subscreen-target={`screen-${slide.id}-secondary`}
+                      aria-pressed="false"
+                    >
+                      {slide.secondaryToggleLabel}
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div class="panel-visual">
+                <div class="panel-stage-glow" aria-hidden="true" />
+                <div id={`screen-${slide.id}-primary`} class="screen-slot is-visible">
+                  <PhoneFrame src={primarySrc} alt={slide.screenAlt} />
+                </div>
+                {secondarySrc && (
+                  <div id={`screen-${slide.id}-secondary`} class="screen-slot" hidden>
+                    <PhoneFrame
+                      src={secondarySrc}
+                      alt={slide.secondaryScreenAlt ?? slide.screenAlt}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var tabs = Array.prototype.slice.call(
+      document.querySelectorAll("[data-showcase-tab]"),
+    );
+    var panels = Array.prototype.slice.call(
+      document.querySelectorAll("[data-showcase-panel]"),
+    );
+    if (!tabs.length) return;
+
+    function activate(id, focusTab) {
+      tabs.forEach(function (t) {
+        var active = t.getAttribute("data-showcase-tab") === id;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+        t.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focusTab) t.focus();
+      });
+      panels.forEach(function (p) {
+        var active = p.getAttribute("data-showcase-panel") === id;
+        p.classList.toggle("is-active", active);
+        p.hidden = !active;
+      });
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        activate(tab.getAttribute("data-showcase-tab"), false);
+      });
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
+        if (e.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") next = 0;
+        if (e.key === "End") next = tabs.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          activate(tabs[next].getAttribute("data-showcase-tab"), true);
+        }
+      });
+    });
+
+    // Sub-screen toggle (Body weight / Reference lifts)
+    document.querySelectorAll(".subscreen-toggle").forEach(function (group) {
+      var btns = Array.prototype.slice.call(
+        group.querySelectorAll("[data-subscreen-target]"),
+      );
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-subscreen-target");
+          btns.forEach(function (b) {
+            var isTarget = b === btn;
+            b.classList.toggle("is-active", isTarget);
+            b.setAttribute("aria-pressed", isTarget ? "true" : "false");
+            var el = document.getElementById(b.getAttribute("data-subscreen-target"));
+            if (el) {
+              el.hidden = !isTarget;
+              el.classList.toggle("is-visible", isTarget);
+            }
+          });
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .showcase-tabs {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .showcase-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: background-color var(--t-fast) var(--ease-out),
+      border-color var(--t-fast) var(--ease-out),
+      color var(--t-fast) var(--ease-out);
+  }
+
+  .showcase-tab:hover {
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+
+  .showcase-tab.is-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  .tab-num {
+    font-size: 0.75rem;
+    opacity: 0.65;
+  }
+
+  .showcase-panels {
+    margin-top: 40px;
+  }
+
+  .showcase-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+    padding: clamp(28px, 4.5vw, 56px);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .showcase-panel[hidden] {
+    display: none;
+  }
+
+  .panel-title {
+    margin-top: 14px;
+    color: var(--ink);
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .panel-body {
+    margin-top: 16px;
+    color: var(--ink-muted);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .panel-bullets {
+    margin-top: 24px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  .panel-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--ink-body);
+    font-size: 0.96875rem;
+    line-height: 1.55;
+  }
+
+  .bullet-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sand);
+    margin-top: 9px;
+    flex-shrink: 0;
+  }
+
+  .subscreen-toggle {
+    margin-top: 28px;
+    display: inline-flex;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    gap: 4px;
+  }
+
+  .subscreen-btn {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    transition: background-color var(--t-fast) var(--ease-out),
+      color var(--t-fast) var(--ease-out);
+  }
+
+  .subscreen-btn:hover {
+    color: var(--ink);
+  }
+
+  .subscreen-btn.is-active {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .panel-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .panel-stage-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--glow-card);
+    pointer-events: none;
+  }
+
+  .screen-slot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .screen-slot[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .showcase-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .panel-visual {
+      order: -1;
+    }
+  }
+</style>
